@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kumbi99.github.io/total-office/sitemap.xml
