@@ -174,6 +174,7 @@
   }
   .header-call:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
   .header-call:active{transform:scale(.97)}
+  .header-nav{display:none}
 
   /* ---------- hero ---------- */
   .hero{padding-bottom:clamp(44px,7vw,84px)}
@@ -219,6 +220,18 @@
   .btn-solid:hover{background:#2F2F2D}
   .btn-line{border-color:var(--line-strong);color:var(--ink);background:transparent}
   .btn-line:hover{border-color:var(--ink);background:rgba(28,28,27,.04)}
+  .quick-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .quick-nav a{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:36px;padding:0 12px;
+    border:1px solid var(--line);border-radius:2px;
+    font-size:13.5px;font-weight:500;letter-spacing:-.01em;color:var(--ink-2);
+    text-decoration:none;white-space:nowrap;
+    -webkit-tap-highlight-color:transparent;
+    transition:color .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease);
+  }
+  .quick-nav a:hover{color:var(--ink);border-color:var(--line-strong);background:rgba(28,28,27,.03)}
+  .quick-nav a:active{transform:scale(.97)}
   .hero-visual{
     margin:clamp(30px,6vw,44px) calc(-1 * var(--pad)) 0;
     position:relative;
@@ -341,6 +354,45 @@
   .i-cat{font-size:11.5px;letter-spacing:.02em;color:var(--gold-ink);font-weight:600;line-height:1.4}
   .i-name{font-size:14.5px;color:var(--ink);font-weight:500;line-height:1.4;word-break:keep-all}
 
+  /* ---------- gallery pagination (더 보기 / 진행률) ---------- */
+  .more{
+    margin-top:clamp(4px,1.6vw,12px);
+    display:flex;flex-direction:column;align-items:center;gap:14px;
+    text-align:center;
+  }
+  .more-status{
+    margin:0;font-size:13.5px;font-weight:500;line-height:1.5;
+    color:var(--ink-2);letter-spacing:.01em;
+    font-variant-numeric:tabular-nums;
+  }
+  .more-track{
+    width:min(100%,360px);height:2px;
+    background:var(--line);overflow:hidden;
+  }
+  .more-bar{
+    display:block;height:100%;width:0;background:var(--gold);
+    transition:width .5s var(--ease);
+  }
+  .more-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  .more-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:48px;padding:0 22px;
+    border:1px solid transparent;border-radius:2px;
+    font-size:14.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;
+    cursor:pointer;
+    transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .12s var(--ease);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .more-btn[hidden]{display:none}
+  .more-btn:active{transform:scale(.97)}
+  .more-btn-main{background:var(--ink);color:var(--bg)}
+  .more-btn-main:hover{background:#2F2F2D}
+  .more-btn-sub{border-color:var(--line-strong);background:transparent;color:var(--ink)}
+  .more-btn-sub:hover{border-color:var(--ink);background:rgba(28,28,27,.04)}
+  .more.is-single{gap:0;margin-top:0}
+  .more.is-single .more-track,.more.is-single .more-actions{display:none}
+  .more.is-single .more-status{font-size:13px;color:var(--ink-3)}
+
   /* ---------- prices ---------- */
   .prices{
     background:var(--bg-stone);
@@ -453,6 +505,24 @@
   .visit{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
   .visit[hidden]{display:none}
   .visit-badge{display:block;height:20px;width:auto}
+
+  /* ---------- back to top ---------- */
+  .to-top{
+    position:fixed;right:14px;z-index:50;
+    bottom:calc(84px + env(safe-area-inset-bottom));
+    width:44px;height:44px;display:grid;place-items:center;
+    border:1px solid var(--line-strong);border-radius:999px;
+    background:rgba(246,244,240,.94);color:var(--ink);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    box-shadow:0 8px 22px rgba(28,28,27,.14);
+    cursor:pointer;
+    opacity:0;visibility:hidden;transform:translateY(8px);
+    transition:opacity .25s var(--ease),transform .25s var(--ease),visibility .25s,background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .to-top.is-show{opacity:1;visibility:visible;transform:none}
+  .to-top:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .to-top:active{transform:scale(.95)}
 
   /* ---------- floating action bar (mobile) ---------- */
   .fab{
@@ -583,6 +653,25 @@
     :root{--header-h:64px}
     .brand{font-size:23px}
     .header-call{min-height:44px;padding:0 18px;font-size:14.5px}
+    .header-nav{
+      display:flex;align-items:center;gap:clamp(20px,2.8vw,34px);
+      margin-left:auto;
+    }
+    .header-nav a{
+      position:relative;padding:11px 0;
+      font-size:14.5px;font-weight:500;letter-spacing:-.01em;color:var(--ink-2);
+      text-decoration:none;white-space:nowrap;
+      transition:color .2s var(--ease);
+    }
+    .header-nav a::after{
+      content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;
+      background:var(--gold);transform:scaleX(0);transform-origin:left;
+      transition:transform .25s var(--ease);
+    }
+    .header-nav a:hover{color:var(--ink)}
+    .header-nav a:hover::after{transform:scaleX(1)}
+    .quick-nav{display:none}
+    .to-top{right:28px;bottom:28px;width:48px;height:48px}
     .hero{padding-bottom:clamp(56px,7vw,96px)}
     .hero-grid{
       grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
@@ -631,6 +720,11 @@
     <a class="brand" href="#top" aria-label="토탈오피스 처음으로">
       <span class="brand-mark" aria-hidden="true"></span>토탈오피스
     </a>
+    <nav class="header-nav" aria-label="주요 섹션 바로가기">
+      <a href="#gallery">납품사례</a>
+      <a href="#prices">참고가</a>
+      <a href="#contact">오시는 길·문의</a>
+    </nav>
     <a class="header-call" href="tel:01074757781">
       <svg class="svg-i" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
       전화 문의
@@ -656,6 +750,11 @@
             견적·전화 상담
           </a>
         </div>
+        <nav class="quick-nav" aria-label="주요 섹션 바로가기">
+          <a href="#gallery">납품사례</a>
+          <a href="#prices">참고가</a>
+          <a href="#contact">오시는 길·문의</a>
+        </nav>
       </div>
       <figure class="hero-visual">
         <img src="images/partition-04.jpg" width="900" height="1200" alt="회색 패널 파티션과 화이트 책상, 메쉬 의자로 꾸민 포항 사무실 업무 부스" fetchpriority="high" decoding="async">
@@ -2108,6 +2207,18 @@
 
 
       </div>
+      <div class="more" id="galleryMore">
+        <p class="more-status" id="moreStatus" aria-live="polite">201건 중 12건 표시</p>
+        <div class="more-track" id="moreTrack" role="progressbar" aria-label="납품사례 표시 진행률" aria-valuemin="0" aria-valuemax="201" aria-valuenow="12"><span class="more-bar" id="moreBar"></span></div>
+        <div class="more-actions" id="moreActions">
+          <button class="more-btn more-btn-main" id="moreLoad" type="button">더 보기 (+12)</button>
+          <button class="more-btn more-btn-sub" id="moreAll" type="button">전체 보기</button>
+          <button class="more-btn more-btn-sub" id="moreCollapse" type="button" hidden>
+            <svg class="svg-i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+            12장만 보기 (접기)
+          </button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2232,6 +2343,11 @@
 
 </main>
 
+<!-- 맨 위로 -->
+<button class="to-top" id="toTop" type="button" aria-label="맨 위로">
+  <svg class="svg-i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
 <!-- 모바일 하단 고정 액션바 -->
 <nav class="fab" aria-label="빠른 문의">
   <a class="fab-btn fab-call" href="tel:01074757781">
@@ -2253,7 +2369,7 @@
 <!-- 전체화면 라이트박스 -->
 <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
   <div class="lb-top">
-    <span class="lb-count" id="lbCount">1 / 168</span>
+    <span class="lb-count" id="lbCount">1 / 201</span>
     <button class="lb-close" id="lbClose" type="button" aria-label="닫기">
       <svg class="svg-i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
     </button>
@@ -2281,28 +2397,68 @@
 (function () {
   'use strict';
 
-  /* ---------- 갤러리 필터 ---------- */
+  /* ---------- 갤러리 필터 + 더 보기(점진 표시) ---------- */
+  var PAGE_SIZE = 12;
   var grid = document.getElementById('grid');
   var items = Array.prototype.slice.call(grid.querySelectorAll('.item'));
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
-  var visible = items.slice();
+  var visible = items.slice();   /* 라이트박스 이동 대상 = 현재 탭 전체 사진 */
+  var filtered = items.slice();  /* 현재 탭에 속한 사진(원래 순서 유지) */
+  var shownCount = PAGE_SIZE;
+
+  var moreBox = document.getElementById('galleryMore');
+  var moreStatus = document.getElementById('moreStatus');
+  var moreTrack = document.getElementById('moreTrack');
+  var moreBar = document.getElementById('moreBar');
+  var moreLoad = document.getElementById('moreLoad');
+  var moreAll = document.getElementById('moreAll');
+  var moreCollapse = document.getElementById('moreCollapse');
+
+  function renderMore() {
+    var total = filtered.length;
+    var shown = Math.min(shownCount, total);
+    var remaining = total - shown;
+    var single = total <= PAGE_SIZE;
+
+    /* 201개 figure는 DOM에서 지우지 않고 hidden 속성만 토글 (SEO 보존) */
+    items.forEach(function (it) { it.setAttribute('hidden', ''); });
+    for (var i = 0; i < shown; i++) filtered[i].removeAttribute('hidden');
+
+    moreBox.classList.toggle('is-single', single);
+    moreStatus.textContent = single
+      ? '총 ' + total + '건'
+      : total + '건 중 ' + shown + '건 표시';
+    moreBar.style.width = total ? (shown / total * 100) + '%' : '0%';
+    moreTrack.setAttribute('aria-valuemax', String(total));
+    moreTrack.setAttribute('aria-valuenow', String(shown));
+
+    if (single) {
+      moreLoad.hidden = true;
+      moreAll.hidden = true;
+      moreCollapse.hidden = true;
+      return;
+    }
+    var allShown = remaining <= 0;
+    moreLoad.hidden = allShown;
+    moreCollapse.hidden = !allShown;
+    moreAll.hidden = allShown || remaining <= PAGE_SIZE;
+    if (!allShown) {
+      moreLoad.textContent = '더 보기 (+' + Math.min(PAGE_SIZE, remaining) + ')';
+    }
+  }
 
   function applyFilter(filter) {
-    visible = [];
-    items.forEach(function (it) {
-      var show = filter === 'all' || it.getAttribute('data-cat') === filter;
-      if (show) {
-        it.removeAttribute('hidden');
-        visible.push(it);
-      } else {
-        it.setAttribute('hidden', '');
-      }
+    filtered = items.filter(function (it) {
+      return filter === 'all' || it.getAttribute('data-cat') === filter;
     });
+    visible = filtered.slice();
+    shownCount = PAGE_SIZE;
     tabs.forEach(function (t) {
       var on = t.getAttribute('data-filter') === filter;
       t.classList.toggle('is-active', on);
       t.setAttribute('aria-selected', on ? 'true' : 'false');
     });
+    renderMore();
   }
 
   function selectTab(tab) {
@@ -2327,6 +2483,31 @@
       selectTab(next);
     });
   });
+
+  moreLoad.addEventListener('click', function () {
+    shownCount = Math.min(shownCount + PAGE_SIZE, filtered.length);
+    renderMore();
+  });
+
+  moreAll.addEventListener('click', function () {
+    shownCount = filtered.length;
+    renderMore();
+  });
+
+  moreCollapse.addEventListener('click', function () {
+    shownCount = PAGE_SIZE;
+    renderMore();
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var gallery = document.getElementById('gallery');
+    try {
+      gallery.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    } catch (err) {
+      gallery.scrollIntoView();
+    }
+  });
+
+  /* 첫 화면: 12장만 보이도록 초기화 */
+  applyFilter('all');
 
   /* ---------- 라이트박스 ---------- */
   var lb = document.getElementById('lightbox');
@@ -2387,7 +2568,8 @@
 
   function openLightbox(fig) {
     lastFocus = document.activeElement;
-    visible = items.filter(function (it) { return !it.hasAttribute('hidden'); });
+    /* 접혀 있는 사진까지 포함해 현재 탭 전체를 좌우 이동 대상으로 유지 */
+    visible = filtered.slice();
     var idx = visible.indexOf(fig);
     if (idx < 0) idx = 0;
     if (hideTimer) {
@@ -2566,6 +2748,29 @@
       var targetEl = targetId ? document.getElementById(targetId) : null;
       copyText(btn.getAttribute('data-copy'), targetEl);
     });
+  });
+
+  /* ---------- 맨 위로 버튼 ---------- */
+  var toTop = document.getElementById('toTop');
+  var toTopShown = false;
+  var reduceMotionQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+  function updateToTop() {
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var on = y >= 600;
+    if (on === toTopShown) return;
+    toTopShown = on;
+    toTop.classList.toggle('is-show', on);
+  }
+  window.addEventListener('scroll', updateToTop, { passive: true });
+  updateToTop();
+  toTop.addEventListener('click', function () {
+    var reduce = reduceMotionQ && reduceMotionQ.matches;
+    try {
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    } catch (err) {
+      window.scrollTo(0, 0);
+    }
   });
 
 })();
