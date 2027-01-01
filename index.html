@@ -638,6 +638,33 @@
   .lb-btn:hover{background:rgba(246,244,240,.1);border-color:rgba(246,244,240,.55)}
   .lb-btn:active{transform:scale(.94)}
 
+  /* ---------- lightbox 문의 버튼 ---------- */
+  .lb-bottom{flex-wrap:wrap;row-gap:10px}
+  .lb-info{display:flex;flex-direction:column;gap:10px;min-width:0;flex:1 1 auto}
+  .lb-inq{display:flex;gap:6px;min-width:0}
+  .lb-inq-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    min-height:36px;padding:8px 12px;border-radius:999px;
+    border:1px solid rgba(246,244,240,.28);background:transparent;color:var(--paper);
+    font:inherit;font-size:12.5px;font-weight:600;letter-spacing:-.01em;line-height:1.2;
+    text-decoration:none;white-space:nowrap;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .12s var(--ease);
+  }
+  .lb-inq-btn:hover{background:rgba(246,244,240,.1);border-color:rgba(246,244,240,.55)}
+  .lb-inq-btn:active{transform:scale(.96)}
+  .lb-inq-btn .svg-i{flex:none}
+  .lb-inq-main{background:var(--gold);border-color:var(--gold);color:#1C1C1B}
+  .lb-inq-main:hover{background:var(--gold-soft);border-color:var(--gold-soft)}
+  @media (max-width:599px){
+    .lb-bottom{align-items:center}
+    .lb-info{display:contents}
+    .lb-cap{order:1;flex:1 1 auto;min-width:0}
+    .lb-nav{order:2}
+    .lb-inq{order:3;flex:1 0 100%}
+    .lb-inq-btn{flex:1 1 0;padding:9px 6px}
+  }
+
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
@@ -2786,9 +2813,25 @@
     <img class="lb-img" id="lbImg" alt="">
   </div>
   <div class="lb-bottom">
-    <div class="lb-cap">
-      <span class="lb-cat" id="lbCat"></span>
-      <span class="lb-name" id="lbName"></span>
+    <div class="lb-info">
+      <div class="lb-cap">
+        <span class="lb-cat" id="lbCat"></span>
+        <span class="lb-name" id="lbName"></span>
+      </div>
+      <div class="lb-inq" role="group" aria-label="이 사진 문의하기">
+        <a class="lb-inq-btn lb-inq-main" id="lbSms" href="sms:01074757781">
+          <svg class="svg-i" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>문자 문의</span>
+        </a>
+        <a class="lb-inq-btn" id="lbTel" href="tel:0542750119">
+          <svg class="svg-i" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>전화 문의</span>
+        </a>
+        <button class="lb-inq-btn" id="lbCopyBtn" type="button">
+          <svg class="svg-i" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4.93"/><path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07L13 19.07"/></svg>
+          <span id="lbCopyLabel">링크 복사</span>
+        </button>
+      </div>
     </div>
     <div class="lb-nav">
       <button class="lb-btn" id="lbPrev" type="button" aria-label="이전 사진">
@@ -2927,6 +2970,13 @@
   var lbPrev = document.getElementById('lbPrev');
   var lbNext = document.getElementById('lbNext');
   var lbStage = document.getElementById('lbStage');
+  var lbSms = document.getElementById('lbSms');
+  var lbTel = document.getElementById('lbTel');
+  var lbCopyBtn = document.getElementById('lbCopyBtn');
+  var lbCopyLabel = document.getElementById('lbCopyLabel');
+  var SITE_BASE = 'https://kumbi99.github.io/total-office/';
+  var lbCopyText = '';
+  var lbCopyTimer = null;
   var current = 0;
   var lastFocus = null;
   var isOpen = false;
@@ -2970,8 +3020,17 @@
     lbCount.textContent = (current + 1) + ' / ' + visible.length;
     lbCat.textContent = d.cat;
     lbName.textContent = d.name;
+    updateInquiry(d);
     preload(current + 1);
     preload(current - 1);
+  }
+
+  function updateInquiry(d) {
+    var rel = String(d.src || '').replace(/^\.?\//, '');
+    var url = SITE_BASE + rel;
+    var body = '[토탈오피스 홈페이지 문의]\n제품: ' + d.name + ' (' + d.cat + ')\n사진: ' + url + '\n견적·납기 문의드립니다.';
+    lbSms.setAttribute('href', 'sms:01074757781?body=' + encodeURIComponent(body));
+    lbCopyText = '[토탈오피스] ' + d.name + ' (' + d.cat + ')\n' + url;
   }
 
   function openLightbox(fig) {
@@ -2999,6 +3058,11 @@
   function closeLightbox() {
     if (!isOpen) return;
     isOpen = false;
+    if (lbCopyTimer) {
+      window.clearTimeout(lbCopyTimer);
+      lbCopyTimer = null;
+    }
+    lbCopyLabel.textContent = '링크 복사';
     lb.classList.remove('is-open');
     document.documentElement.classList.remove('lb-open');
     hideTimer = window.setTimeout(function () {
@@ -3027,6 +3091,32 @@
   lbNext.addEventListener('click', function (e) {
     e.stopPropagation();
     show(current + 1);
+  });
+
+  /* 이 사진 문의하기: 링크 복사 + 피드백 */
+  lbCopyBtn.addEventListener('click', function () {
+    var text = lbCopyText;
+    if (!text) return;
+    var done = function (ok) {
+      if (!ok) {
+        showToast('길게 눌러 복사해 주세요');
+        return;
+      }
+      lbCopyLabel.textContent = '복사됨 ✓';
+      if (lbCopyTimer) window.clearTimeout(lbCopyTimer);
+      lbCopyTimer = window.setTimeout(function () {
+        lbCopyTimer = null;
+        lbCopyLabel.textContent = '링크 복사';
+      }, 1800);
+      showToast('복사되었습니다');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () {
+        done(copyViaTextarea(text));
+      });
+    } else {
+      done(copyViaTextarea(text));
+    }
   });
 
   /* 빈 영역 탭으로 닫기 + 스와이프 */
@@ -3082,14 +3172,14 @@
       return;
     }
     if (e.key === 'Tab') {
-      var f = [lbClose, lbPrev, lbNext];
+      var f = [lbClose, lbSms, lbTel, lbCopyBtn, lbPrev, lbNext];
       var idx = f.indexOf(document.activeElement);
       if (e.shiftKey) {
         if (idx <= 0) {
           e.preventDefault();
-          f[2].focus();
+          f[f.length - 1].focus();
         }
-      } else if (idx === -1 || idx === 2) {
+      } else if (idx === -1 || idx === f.length - 1) {
         e.preventDefault();
         f[0].focus();
       }
